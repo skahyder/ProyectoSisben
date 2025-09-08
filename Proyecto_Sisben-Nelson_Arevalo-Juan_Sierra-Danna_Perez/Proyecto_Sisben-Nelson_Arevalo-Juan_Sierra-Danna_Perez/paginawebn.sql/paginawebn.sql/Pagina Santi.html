@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Trabajo SQL</title>
+  <style>
+    body {
+      font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+      text-align: center;
+      margin: 0;
+      padding: 0;
+      background: linear-gradient(135deg, #74b9ff, #a29bfe);
+      height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      color: #2d3436;
+    }
+    h1 {
+      font-size: 3rem;
+      color: #2c3e50;
+      margin-bottom: 10px;
+    }
+    h2 {
+      font-size: 1.5rem;
+      color: #ffffff;
+      margin-bottom: 40px;
+      text-shadow: 1px 1px 4px rgba(0,0,0,0.3);
+    }
+    .btn-container {
+      display: flex;
+      gap: 20px;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+    button {
+      padding: 15px 30px;
+      font-size: 18px;
+      font-weight: bold;
+      border: none;
+      border-radius: 12px;
+      cursor: pointer;
+      background: #0984e3;
+      color: white;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+      transition: all 0.3s ease;
+    }
+    button:hover {
+      background: #74b9ff;
+      transform: translateY(-3px);
+      box-shadow: 0 8px 20px rgba(0,0,0,0.3);
+    }
+  </style>
+</head>
+<body>
+  <h1>SISBÉN DATABASE</h1>
+  <h2>Nelson Santiago, Juan Diego, Danna Perez</h2>
+
+  <div class="btn-container">
+    <button onclick="abrirVideo1()">Home</button>
+    <button onclick="abrirVideo2()">Person</button>
+    <button onclick="abrirVideo3()">Programs</button>
+    <button onclick="abrirVideo4()">Beneficiaries</button>
+    <button onclick="abrirVideo4()">sign in</button>
+  </div>
+
+  <script>
+    function abrirVideo1() {
+      window.location.href = "pagina!.html";
+    }
+    function abrirVideo2() {
+      window.location.href = "pagina2.html";
+    }
+    function abrirVideo3() {
+      window.location.href = "pagina3.html";
+    }
+    function abrirVideo4() {
+      window.location.href = "página4.html";
+    }
+    function abrirVideo4() {
+      window.location.href = "registro.html";
+    }
+  </script>
+</body>
+</html>
+

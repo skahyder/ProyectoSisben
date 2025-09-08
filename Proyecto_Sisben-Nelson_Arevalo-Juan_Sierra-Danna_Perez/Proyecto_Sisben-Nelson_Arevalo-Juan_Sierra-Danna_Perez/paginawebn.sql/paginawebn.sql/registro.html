@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>User Registration</title>
+  <style>
+    body {
+      font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+      text-align: center;
+      margin: 0;
+      padding: 40px;
+      background: linear-gradient(135deg, #74b9ff, #a29bfe);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-start;
+      align-items: center;
+      color: #2d3436;
+      box-sizing: border-box;
+    }
+
+    .titulo {
+      background-color: rgba(80, 120, 200, 0.85);
+      padding: 15px 40px;
+      border-radius: 15px;
+      font-size: 2rem;
+      font-weight: bold;
+      margin-bottom: 30px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+      display: inline-block;
+      font-family: "Trebuchet MS", Arial, sans-serif;
+      letter-spacing: 1px;
+    }
+
+    .contenido {
+      background-color: rgba(60, 100, 180, 0.85);
+      border-radius: 20px;
+      padding: 35px;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.4);
+      margin-bottom: 20px;
+      max-width: 500px;
+      width: 100%;
+      display: inline-block;
+      text-align: left;
+      font-family: "Trebuchet MS", Arial, sans-serif;
+    }
+
+    form {
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    label {
+      font-weight: bold;
+      margin-bottom: 5px;
+      display: block;
+      font-size: 0.95rem;
+    }
+
+    input, select {
+      padding: 12px;
+      border: none;
+      border-radius: 10px;
+      outline: none;
+      font-size: 1rem;
+      font-family: "Trebuchet MS", Arial, sans-serif;
+      background-color: #f1f2f6;
+      transition: box-shadow 0.3s ease, transform 0.1s ease;
+      width: 100%;
+    }
+
+    input:focus, select:focus {
+      box-shadow: 0 0 8px rgba(255, 255, 255, 0.8);
+      transform: scale(1.02);
+    }
+
+    button {
+      background: linear-gradient(135deg, #2d3436, #636e72);
+      color: white;
+      padding: 12px;
+      border: none;
+      border-radius: 12px;
+      font-size: 1.1rem;
+      cursor: pointer;
+      font-family: "Trebuchet MS", Arial, sans-serif;
+      font-weight: bold;
+      letter-spacing: 0.5px;
+      transition: transform 0.2s ease, box-shadow 0.3s ease;
+    }
+
+    button:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.4);
+    }
+
+    .result-box {
+      background-color: rgba(50, 90, 150, 0.85);
+      color: white;
+      margin-top: 20px;
+      padding: 20px;
+      border-radius: 15px;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+      text-align: left;
+      max-width: 500px;
+      width: 100%;
+      display: none;
+    }
+  </style>
+</head>
+<body>
+  <div class="titulo">
+    User Registration
+  </div>
+
+  <div class="contenido">
+    <form id="registerForm">
+      <div>
+        <label for="fullname">Full Name:</label>
+        <input type="text" id="fullname" placeholder="Enter your full name" required>
+      </div>
+
+      <div>
+        <label for="email">Email Address:</label>
+        <input type="email" id="email" placeholder="example@email.com" required>
+      </div>
+
+      <div>
+        <label for="username">Username:</label>
+        <input type="text" id="username" placeholder="Choose a username" required>
+      </div>
+
+      <div>
+        <label for="password">Password:</label>
+        <input type="password" id="password" placeholder="••••••••" required>
+      </div>
+
+      <div>
+        <label for="age">Age:</label>
+        <input type="number" id="age" min="1" max="120" placeholder="Your age">
+      </div>
+
+      <div>
+        <label for="gender">Gender:</label>
+        <select id="gender">
+          <option value="">Select...</option>
+          <option value="Male">Male</option>
+          <option value="Female">Female</option>
+          <option value="Other">Other</option>
+        </select>
+      </div>
+
+      <div>
+        <label for="phone">Phone:</label>
+        <input type="tel" id="phone" placeholder="+1 123 456 7890">
+      </div>
+
+      <button type="submit">Register</button>
+    </form>
+  </div>
+
+  <div class="result-box" id="resultBox">
+    <h3>Saved Data:</h3>
+    <p id="resultContent"></p>
+  </div>
+
+  <script>
+    document.getElementById("registerForm").addEventListener("submit", function(event){
+      event.preventDefault();
+
+      let data = {
+        fullname: document.getElementById("fullname").value,
+        email: document.getElementById("email").value,
+        username: document.getElementById("username").value,
+        password: document.getElementById("password").value,
+        age: document.getElementById("age").value,
+        gender: document.getElementById("gender").value,
+        phone: document.getElementById("phone").value
+      };
+
+      localStorage.setItem("userData", JSON.stringify(data));
+
+      document.getElementById("resultContent").innerHTML = `
+        <strong>Name:</strong> ${data.fullname}<br>
+        <strong>Email:</strong> ${data.email}<br>
+        <strong>Username:</strong> ${data.username}<br>
+        <strong>Password:</strong> ${data.password}<br>
+        <strong>Age:</strong> ${data.age}<br>
+        <strong>Gender:</strong> ${data.gender}<br>
+        <strong>Phone:</strong> ${data.phone}
+      `;
+      
+      document.getElementById("resultBox").style.display = "block";
+    });
+  </script>
+</body>
+</html>
